@@ -1,0 +1,36 @@
+{
+  "description": "Painel imersivo das bandeiras tarifárias de 2026 e simulador da conta de janeiro/2027: dezembro verde pela ANEEL (27/11/2026), 7 meses verdes, 5 amarelos e nenhuma vermelha; conta decomposta por cenário de cor, com fonte e data em cada número. Site estático, zero dependência de runtime.",
+  "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
+    "axe-core": "4.10.3",
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.55.0",
+    "pngjs": "^7.0.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "name": "bandeira-viva",
+  "private": true,
+  "scripts": {
+    "axe-check": "node scripts/axe-check.mjs",
+    "console-check": "node scripts/console-check.mjs",
+    "export-data": "node scripts/export-data.mjs",
+    "ingest": "node scripts/ingest.mjs",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "serve": "node scripts/serve.mjs 4173",
+    "test": "node --test tests/*.test.js",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include='src/analytics.mjs' --test-coverage-include='src/pipeline.mjs' --test-coverage-include='src/data.mjs' --test-coverage-include='src/estados.mjs' --test-coverage-lines=100 --test-coverage-branches=95 --test-coverage-functions=100 --test tests/*.test.js",
+    "test:mutation": "stryker run",
+    "visual-check": "node scripts/visual-check.mjs",
+    "lint": "node --check src/data.mjs && node --check src/analytics.mjs && node --check src/pipeline.mjs && node --check src/estados.mjs && node --check src/app.mjs && node --check scripts/serve.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "overrides": {
+    "minimatch": "^11.0.13",
+    "qs": "^6.17.2"
+  }
+}

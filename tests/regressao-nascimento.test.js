@@ -1,0 +1,47 @@
+// Regressões de nascimento (18/12/2026): os números da dor real e as
+// travas que o painel promete — se um destes quebrar, o painel mente.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { adicionalBandeira, ano2026 } from "../src/analytics.mjs";
+import { ANUNCIO_JANEIRO, CORES, MESES_2026 } from "../src/data.mjs";
+
+test("dezembro/2026 verde, terceiro mês seguido sem acréscimo", () => {
+  assert.deepEqual(MESES_2026.slice(9).map((m) => m.corId), ["verde", "verde", "verde"]);
+  assert.equal(MESES_2026[11].mes, "dezembro");
+});
+
+test("2026 sem vermelha: verde jan–abr e out–dez, amarela mai–set", () => {
+  assert.deepEqual(MESES_2026.map((m) => m.corId), [
+    "verde", "verde", "verde", "verde", "amarela", "amarela",
+    "amarela", "amarela", "amarela", "verde", "verde", "verde",
+  ]);
+});
+
+test("anúncio de janeiro/2027 em 23/12/2026 registrado como cenário, não fato", () => {
+  assert.equal(ANUNCIO_JANEIRO.data, "23/12/2026");
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /23\/12\/2026/);
+  assert.match(html, /cenário/);
+});
+
+test("300 kWh: amarela R$ 5,66 e vermelha patamar 2 R$ 23,63 (antes de tributos)", () => {
+  assert.equal(adicionalBandeira(300, "amarela").toFixed(2), "5.66");
+  assert.equal(adicionalBandeira(300, "vermelha-2").toFixed(2), "23.63");
+  const ano = ano2026(300);
+  assert.ok(ano.custoEvitado > 250, "custo evitado do ano sem vermelha é relevante");
+});
+
+test("cor nunca é o único sinal: nome escrito em cada bloco e linha", () => {
+  const app = readFileSync(new URL("../src/app.mjs", import.meta.url), "utf8");
+  assert.match(app, /Bandeira \$\{cor\.nome/);
+  assert.match(app, /cor-nome/);
+  for (const cor of CORES) assert.ok(cor.nome.length > 2);
+});
+
+test("tarifas de exemplo rotuladas como editáveis, nunca oficiais", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /exemplos editáveis/);
+  const dados = readFileSync(new URL("../src/data.mjs", import.meta.url), "utf8");
+  assert.match(dados, /confira a tarifa na sua fatura/);
+});

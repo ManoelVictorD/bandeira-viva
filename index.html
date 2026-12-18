@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandeira Viva — as bandeiras tarifárias de 2026 e a conta de janeiro/2027</title>
+<meta name="description" content="Painel das bandeiras tarifárias de 2026: dezembro verde pela ANEEL (27/11/2026), 7 meses verdes, 5 amarelos e nenhuma vermelha. Simulador da conta de janeiro/2027 em cada cenário de cor, com fonte e data em cada número.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23241f14'/%3E%3Ccircle cx='16' cy='8' r='3.4' fill='%23c0392b'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23e6a817'/%3E%3Ccircle cx='16' cy='24' r='3.4' fill='%231e9e57'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="pular" href="#simulador">Pular para o simulador</a>
+
+<header class="hero">
+  <div class="hero-texto">
+    <p class="hero-selo">Bandeiras tarifárias · ANEEL</p>
+    <h1>Bandeira <span class="verde-txt">Viva</span></h1>
+    <p class="hero-sub">2026 fecha <strong>sem nenhuma bandeira vermelha</strong>: dezembro é
+    <strong>verde</strong> pelo terceiro mês seguido. Aqui você vê o ano mês a mês, quanto isso
+    economizou — e quanto a conta de <strong>janeiro/2027</strong> muda em cada cor que a ANEEL
+    pode anunciar em <strong>23/12/2026</strong>.</p>
+    <p class="contagem" id="contagem" role="status"></p>
+    <p class="hero-fonte" id="hero-fonte"></p>
+  </div>
+  <div class="semaforo" role="img" aria-label="Semáforo das bandeiras: vermelha patamar 2, vermelha patamar 1, amarela e verde acesa, como dezembro de 2026">
+    <span class="luz luz-vermelha-2" aria-hidden="true"></span>
+    <span class="luz luz-vermelha-1" aria-hidden="true"></span>
+    <span class="luz luz-amarela" aria-hidden="true"></span>
+    <span class="luz luz-verde acesa" aria-hidden="true"></span>
+    <span class="semaforo-rotulo">dezembro/2026: verde</span>
+  </div>
+</header>
+
+<main>
+  <section class="secao" aria-label="Números oficiais do ano">
+    <div id="kpis" class="kpis"></div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-ano">
+    <h2 id="titulo-ano">2026 mês a mês: 7 verdes, 5 amarelos, zero vermelhos</h2>
+    <p class="secao-intro">Cada bloco é um mês com a cor anunciada e o acréscimo por 100 kWh.
+    A cor nunca vem sozinha: o nome da bandeira está escrito em cada bloco.</p>
+    <div id="meses" class="meses"></div>
+    <p class="ano-resumo" id="ano-resumo" aria-live="polite"></p>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-cores">
+    <h2 id="titulo-cores">Quanto custa cada cor</h2>
+    <p class="secao-intro">Adicional por 100 kWh antes de tributos, na escala da vermelha
+    patamar 2. O valor fica fora da barra, sem corte nem sobreposição.</p>
+    <div id="cores" class="cores"></div>
+  </section>
+
+  <section class="secao simulador" id="simulador" aria-labelledby="titulo-simulador">
+    <h2 id="titulo-simulador">Simulador da conta de janeiro/2027</h2>
+    <p class="secao-intro">Informe o consumo e as tarifas da sua distribuidora (energia e
+    distribuição vêm separadas na fatura, sem tributos). Os valores iniciais são
+    <strong>exemplos editáveis de referência</strong> — confira na sua fatura e ajuste.</p>
+    <form id="form-sim" novalidate>
+      <div class="campos">
+        <label>Consumo (kWh)
+          <input id="in-consumo" name="consumo" type="number" min="1" max="100000" step="10" inputmode="decimal" required>
+        </label>
+        <label>Tarifa de energia (R$/kWh)
+          <input id="in-energia" name="energia" type="number" min="0" max="5" step="0.01" inputmode="decimal" required>
+        </label>
+        <label>Tarifa de distribuição (R$/kWh)
+          <input id="in-distribuicao" name="distribuicao" type="number" min="0" max="5" step="0.01" inputmode="decimal" required>
+        </label>
+        <label>Tributos estimados (% por dentro)
+          <input id="in-tributos" name="tributos" type="number" min="0" max="60" step="1" inputmode="decimal" required>
+        </label>
+        <label>CIP / iluminação pública (R$)
+          <input id="in-cip" name="cip" type="number" min="0" max="10000" step="1" inputmode="decimal" required>
+        </label>
+      </div>
+      <div class="presets" role="group" aria-label="Usar tarifas de exemplo editáveis">
+        <span>Tarifas de exemplo (editáveis, confira na fatura):</span>
+        <button type="button" class="preset" data-tarifa="baixa">Baixa R$ 0,65/kWh</button>
+        <button type="button" class="preset" data-tarifa="media">Média R$ 0,85/kWh</button>
+        <button type="button" class="preset" data-tarifa="alta">Alta R$ 1,05/kWh</button>
+      </div>
+      <p id="sim-erro" class="erro" role="alert" hidden></p>
+    </form>
+    <div id="sim-resultado" class="sim-resultado" aria-live="polite" aria-busy="true"><div class="estado-carregando" data-estado="carregando" role="status"><div class="skeleton skeleton-linha" aria-hidden="true"></div><p>Carregando a simulação…</p></div></div>
+    <div class="acoes">
+      <button type="button" id="btn-copiar">Copiar resumo</button>
+      <button type="button" id="btn-csv">Baixar CSV dos cenários</button>
+      <span id="acao-status" class="acao-status" aria-live="polite"></span>
+    </div>
+    <p class="aviso" id="aviso"></p>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-cenarios">
+    <h2 id="titulo-cenarios">Janeiro/2027 em cada cenário de cor</h2>
+    <p class="secao-intro">A mesma conta decomposta: energia, distribuição, bandeira e tributos
+    estimados. Repare no peso: a tarifa da distribuidora pesa mais que a bandeira.</p>
+    <div class="tabela-rolavel">
+      <table id="tabela-cenarios">
+        <thead><tr>
+          <th scope="col">Cenário</th><th scope="col">Energia</th><th scope="col">Distribuição</th>
+          <th scope="col">Bandeira</th><th scope="col">Tributos (estim.)</th><th scope="col">Conta estimada</th>
+          <th scope="col">Contra a verde</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-consumo">
+    <h2 id="titulo-consumo">Seu consumo de 2026 (CSV local)</h2>
+    <p class="secao-intro">Cole ou importe um CSV <code>mes;consumo_kwh</code> e veja quanto a
+    bandeira somou em cada mês do seu ano. O arquivo é lido só no seu navegador — nada é enviado.</p>
+    <label class="rotulo-bloco" for="csv-texto">Consumo mensal em CSV</label>
+    <textarea id="csv-texto" rows="5" spellcheck="false" placeholder="mes;consumo_kwh&#10;1;280&#10;5;310"></textarea>
+    <div class="acoes">
+      <button type="button" id="btn-importar">Analisar consumo</button>
+      <label class="botao-arquivo">Importar arquivo CSV
+        <input id="csv-arquivo" type="file" accept=".csv,text/csv" hidden>
+      </label>
+      <span id="csv-status" class="acao-status" aria-live="polite"></span>
+    </div>
+    <div class="tabela-rolavel">
+      <table id="tabela-consumo">
+        <thead><tr>
+          <th scope="col">Mês</th><th scope="col">Bandeira</th><th scope="col">Consumo (kWh)</th>
+          <th scope="col">Acréscimo da bandeira</th>
+        </tr></thead>
+        <tbody><tr><td colspan="4" class="vazio" data-estado="vazio">Nenhum consumo analisado ainda. Cole um CSV ou importe o arquivo para ver o seu ano.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-checklist">
+    <h2 id="titulo-checklist">Antes de janeiro: confira</h2>
+    <ul id="checklist" class="checklist"></ul>
+  </section>
+</main>
+
+<footer>
+  <p id="fontes"></p>
+  <p>Bandeira Viva — painel aberto e gratuito. Código e dados em
+  <a href="https://github.com/ManoelVictorD/bandeira-viva">github.com/ManoelVictorD/bandeira-viva</a>.</p>
+</footer>
+
+<script type="module" src="src/app.mjs"></script>
+</body>
+</html>

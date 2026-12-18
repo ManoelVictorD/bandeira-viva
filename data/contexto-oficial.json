@@ -1,0 +1,169 @@
+{
+  "frescor": {
+    "coletadoEm": "2026-12-18",
+    "validadeDias": 20,
+    "revisarAte": "2027-01-07"
+  },
+  "kpis": [
+    {
+      "id": "dezembro-verde",
+      "rotulo": "Dezembro/2026: bandeira verde",
+      "valor": "R$ 0,00",
+      "detalhe": "Terceiro mês seguido sem acréscimo (outubro, novembro e dezembro verdes).",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "id": "meses-verdes",
+      "rotulo": "Meses verdes em 2026",
+      "valor": "7 de 12",
+      "detalhe": "Verde de janeiro a abril e de outubro a dezembro; amarela de maio a setembro.",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "id": "sem-vermelha",
+      "rotulo": "Meses em bandeira vermelha em 2026",
+      "valor": "nenhum",
+      "detalhe": "O ano inteiro sem patamar 1 (R$ 4,463/100 kWh) nem patamar 2 (R$ 7,877/100 kWh).",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "id": "amarela-300",
+      "rotulo": "Amarela em 300 kWh (antes de tributos)",
+      "valor": "R$ 5,66",
+      "detalhe": "5 meses de amarela a R$ 1,885 por 100 kWh: é o único acréscimo de bandeira de 2026.",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "id": "vermelha2-300",
+      "rotulo": "Vermelha patamar 2 em 300 kWh (antes de tributos)",
+      "valor": "R$ 23,63",
+      "detalhe": "O cenário que janeiro/2027 pode trazer: a tarifa da distribuidora pesa mais que a bandeira.",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    }
+  ],
+  "cores": [
+    {
+      "id": "verde",
+      "nome": "Verde",
+      "adicional100": 0,
+      "leitura": "Condições favoráveis de geração: nenhum acréscimo na conta.",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "id": "amarela",
+      "nome": "Amarela",
+      "adicional100": 1.885,
+      "leitura": "Condições menos favoráveis: acréscimo moderado por 100 kWh.",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "id": "vermelha-1",
+      "nome": "Vermelha patamar 1",
+      "adicional100": 4.463,
+      "leitura": "Geração mais cara: acréscimo alto por 100 kWh.",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "id": "vermelha-2",
+      "nome": "Vermelha patamar 2",
+      "adicional100": 7.877,
+      "leitura": "Pior cenário: o maior acréscimo por 100 kWh.",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    }
+  ],
+  "meses2026": [
+    {
+      "numero": 1,
+      "mes": "janeiro",
+      "corId": "verde",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "numero": 2,
+      "mes": "fevereiro",
+      "corId": "verde",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "numero": 3,
+      "mes": "março",
+      "corId": "verde",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "numero": 4,
+      "mes": "abril",
+      "corId": "verde",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "numero": 5,
+      "mes": "maio",
+      "corId": "amarela",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "numero": 6,
+      "mes": "junho",
+      "corId": "amarela",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "numero": 7,
+      "mes": "julho",
+      "corId": "amarela",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "numero": 8,
+      "mes": "agosto",
+      "corId": "amarela",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "numero": 9,
+      "mes": "setembro",
+      "corId": "amarela",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "numero": 10,
+      "mes": "outubro",
+      "corId": "verde",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "numero": 11,
+      "mes": "novembro",
+      "corId": "verde",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    },
+    {
+      "numero": 12,
+      "mes": "dezembro",
+      "corId": "verde",
+      "fonte": "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+      "dataFonte": "27/11/2026"
+    }
+  ]
+}
