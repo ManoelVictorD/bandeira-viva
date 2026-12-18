@@ -208,9 +208,9 @@ footer a { color: #7fe0a8; }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
-  .semaforo { justify-self: start; grid-auto-flow: column; align-items: center; gap: .6rem; padding: .9rem 1rem; }
-  .luz { width: 34px; height: 34px; }
-  .semaforo-rotulo { text-align: left; }
+  .semaforo { justify-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .6rem; padding: .8rem 1rem; }
+  .luz { width: 30px; height: 30px; flex: none; }
+  .semaforo-rotulo { text-align: left; font-size: .8rem; }
   .kpi:first-child { grid-column: span 1; }
   .cor { grid-template-columns: minmax(0, 1fr) minmax(0, auto); }
   .cor-trilho { grid-column: 1 / -1; order: 3; }

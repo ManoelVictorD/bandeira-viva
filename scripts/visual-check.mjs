@@ -84,6 +84,18 @@ try {
           if (r.width === 0 || r.height === 0) achados.push(`${nome} do gráfico de cores invisível`);
         }
       }
+      // Rótulo do semáforo sempre dentro do semáforo (a fonte do CI é
+      // mais larga que a local: nowrap sem folga vazava pela borda).
+      const semaforo = document.querySelector(".semaforo");
+      const rotulo = document.querySelector(".semaforo-rotulo");
+      if (semaforo && rotulo) {
+        const s = semaforo.getBoundingClientRect();
+        const r = rotulo.getBoundingClientRect();
+        if (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 1 || r.bottom > s.bottom + 1) {
+          achados.push("rótulo do semáforo fora do semáforo");
+        }
+        if (r.height > 24) achados.push("rótulo do semáforo partiu em mais de uma linha");
+      }
       for (const seletor of ["#kpis", "#cores", "#sim-resultado", "#tabela-cenarios"]) {
         const no = document.querySelector(seletor);
         if (!no || no.getBoundingClientRect().height === 0) achados.push(`${seletor} não renderizou`);
