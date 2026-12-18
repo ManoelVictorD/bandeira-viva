@@ -66,7 +66,7 @@ body {
 .luz-amarela { background: var(--amarelo-vivo); }
 .luz-verde { background: var(--verde-vivo); }
 .luz.acesa { opacity: 1; box-shadow: 0 0 26px 6px rgba(30, 158, 87, .55); }
-.semaforo-rotulo { color: var(--creme); font-weight: 700; font-size: .85rem; text-align: center; min-width: 0; overflow-wrap: anywhere; }
+.semaforo-rotulo { color: var(--creme); font-weight: 700; font-size: .85rem; text-align: center; min-width: 0; white-space: nowrap; }
 
 /* KPIs como manchetes */
 main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem) 3rem; }
@@ -180,6 +180,7 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem) 3rem
 .aviso { color: var(--vermelho); font-weight: 600; border-left: 4px solid var(--vermelho-vivo); padding-left: .9rem; }
 
 /* Tabelas */
+.tabela-rolavel:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
 .tabela-rolavel { overflow-x: auto; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--papel); }
 table { border-collapse: collapse; width: 100%; min-width: 680px; }
 th, td { padding: .8rem 1rem; text-align: right; white-space: nowrap; }
@@ -207,8 +208,8 @@ footer a { color: #7fe0a8; }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
-  .semaforo { justify-self: start; grid-auto-flow: column; align-items: center; padding: 1rem 1.2rem; }
-  .luz { width: 38px; height: 38px; }
+  .semaforo { justify-self: start; grid-auto-flow: column; align-items: center; gap: .6rem; padding: .9rem 1rem; }
+  .luz { width: 34px; height: 34px; }
   .semaforo-rotulo { text-align: left; }
   .kpi:first-child { grid-column: span 1; }
   .cor { grid-template-columns: minmax(0, 1fr) minmax(0, auto); }

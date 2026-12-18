@@ -45,3 +45,25 @@ test("tarifas de exemplo rotuladas como editáveis, nunca oficiais", () => {
   const dados = readFileSync(new URL("../src/data.mjs", import.meta.url), "utf8");
   assert.match(dados, /confira a tarifa na sua fatura/);
 });
+
+test("região rolável focável por teclado (axe scrollable-region-focusable, auditoria cética 18/12/2026)", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const regioes = html.match(/<div class="tabela-rolavel"[^>]*>/g) ?? [];
+  assert.equal(regioes.length, 2);
+  for (const regiao of regioes) {
+    assert.match(regiao, /tabindex="0"/);
+    assert.match(regiao, /role="region"/);
+    assert.match(regiao, /aria-label="Tabela rolável:/);
+  }
+  const axe = readFileSync(new URL("../scripts/axe-check.mjs", import.meta.url), "utf8");
+  assert.match(axe, /width: 390/);
+  assert.match(axe, /width: 768/);
+  assert.match(axe, /width: 1440/);
+});
+
+test("rótulo do semáforo nunca parte no meio da palavra (auditoria cética 18/12/2026)", () => {
+  const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+  const regra = css.match(/\.semaforo-rotulo \{[^}]*\}/)?.[0] ?? "";
+  assert.match(regra, /white-space: nowrap/);
+  assert.doesNotMatch(regra, /overflow-wrap: anywhere/);
+});
