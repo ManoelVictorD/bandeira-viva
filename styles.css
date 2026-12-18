@@ -212,9 +212,12 @@ footer a { color: #7fe0a8; }
   .luz { width: 30px; height: 30px; flex: none; }
   .semaforo-rotulo { text-align: left; font-size: .8rem; }
   .kpi:first-child { grid-column: span 1; }
-  .cor { grid-template-columns: minmax(0, 1fr) minmax(0, auto); }
+  /* Celular: nome/leitura em largura total, valor abaixo e trilho por
+     último — em duas colunas o valor espremia a leitura a uma palavra
+     por linha (auditoria quíntupla 18/12/2026). */
+  .cor { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
   .cor-trilho { grid-column: 1 / -1; order: 3; }
-  .cor-valor { font-size: 1.3rem; }
+  .cor-valor { font-size: 1.3rem; text-align: left; order: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

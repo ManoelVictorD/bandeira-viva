@@ -67,3 +67,13 @@ test("rótulo do semáforo nunca parte no meio da palavra (auditoria cética 18/
   assert.match(regra, /white-space: nowrap/);
   assert.doesNotMatch(regra, /overflow-wrap: anywhere/);
 });
+
+test("celular: leitura da cor em largura total, sem palavra por linha (auditoria quíntupla 18/12/2026)", () => {
+  const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+  const mobile = css.slice(css.indexOf("@media (max-width: 760px)"));
+  const regraCor = mobile.match(/\.cor \{[^}]*\}/)?.[0] ?? "";
+  assert.match(regraCor, /grid-template-columns: minmax\(0, 1fr\)/);
+  assert.doesNotMatch(regraCor, /minmax\(0, auto\)/);
+  const regraValor = mobile.match(/\.cor-valor \{[^}]*\}/)?.[0] ?? "";
+  assert.match(regraValor, /text-align: left/);
+});

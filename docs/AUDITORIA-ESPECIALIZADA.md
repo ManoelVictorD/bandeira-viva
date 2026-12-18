@@ -57,3 +57,36 @@ CSV local com rejeição nomeada, fonte ANEEL com data), AUD-07 N/A
 referência→decisão→evidência conferidos no repo), AUD-09 PASSA
 (duas refutações prosperaram, foram corrigidas e re-verificadas;
 nenhuma outra se sustentou).
+
+## Auditoria quíntupla pós-publicação — 18/12/2026
+
+Base auditada: HEAD remoto `6d1246aeb86b` (a correção desta seção é o
+commit que a contém). A falha de CI do HEAD anterior `e596235c0372`
+(job de UI, passo de console/visual) era a baseline visual do celular
+divergente após o ajuste do semáforo; a baseline foi regenerada no
+ambiente do CI e todos os workflows do HEAD `6d1246aeb86b` fecharam
+verdes (CI, Pages, ZAP, Scorecard, TruffleHog, socket, pre-commit e
+canary-trava). Nesta passada os screenshots foram recapturados do
+código do HEAD base servido localmente, nos três viewports, topo e
+página inteira, e olhados com rubrica (sobreposição, fora de card,
+corte, overflow, colisão, contraste, identidade). Um defeito real
+prosperou na refutação e foi corrigido na mesma passada: no celular, o
+cartão de cada cor em duas colunas espremia nome e leitura a uma
+palavra por linha ("Condições / favoráveis / de / geração"); a correção
+empilha nome/leitura em largura total, valor abaixo e trilho por
+último, com teste de regressão nomeado e re-screenshot conferido.
+Suíte local completa verde após a correção (testes, coverage com
+threshold, lint, typecheck, console silencioso, axe nos três
+viewports, orçamento de performance).
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 design/personalidade | PASSA | Folha de contato comparativa conferida com os vizinhos do lote (caixa-que-avisa: painel de instrumento azul-petróleo; canal-oficial: vinho jurídico com selo; mcp-cve-dados: laboratório milimetrado): este repo é o semáforo editorial sobre creme, serifa de manchete, ano em 12 blocos de mês e simulador com sombra amarela — diferenciação estrutural, não só de paleta, sem arquétipo repetido nem paleta Armadaine |
+| AUD-02 layout visual | PASSA | Screenshot topo e página inteira nos 3 viewports (1440×900, 768×1024, 390×844) olhados com rubrica após a correção do cartão de cor no celular: zero sobreposição, zero corte, zero elemento fora de card e overflow horizontal zero (scrollWidth igual ao innerWidth nos três tamanhos) |
+| AUD-03 UX/navegação | PASSA | Percurso exercitado nos 3 viewports: contagem do anúncio, KPI, ano mês a mês, custo de cada cor, simulador com presets e campos editáveis (consumo alterado na captura), cenários decompostos, CSV local e checklist; estados carregando, vazio com próxima ação e erro nomeado cobertos por teste |
+| AUD-04 acessibilidade/performance | PASSA | Axe-core real no Chromium com 0 violações critical/serious nos 3 viewports, cor nunca como único sinal (nome escrito em bloco, linha e tabela), regiões roláveis focáveis por teclado e performance budget medido dentro do teto com ratchet |
+| AUD-05 front-end/código | PASSA | Console zero no carregamento e na interação nos 3 viewports (gate A39), zero innerHTML travado por teste, suíte completa verde com coverage threshold e dados extremos validados por campo |
+| AUD-06 back-end/dados/segurança | PASSA | Superfície de dados conferida: números oficiais ANEEL de 27/11/2026 com fonte e data em cada valor, tarifa de distribuidora rotulada como exemplo editável, CSV local com rejeição nomeada e teto de tamanho, CSP connect-src 'none' e fuzz verde na suíte |
+| AUD-07 full-stack/contratos | PASSA | N/A justificado por superfície inexistente: sem servidor nem integração cliente-servidor (painel estático); o contrato interno CSV/JSON é validado por teste na importação e na exportação |
+| AUD-08 arsenal/referências | PASSA | Cadeia referência, decisão e evidência conferida em docs/ARSENAL-2026-12-18.md: evidence-dev (BI como código) aplicado em src/data.mjs com data/ gerado e teste de frescor; style-dictionary aplicado nos tokens CSS com docs/DESIGN.md; lightweight-charts recusado com motivo próprio em favor de barras leves com valor fora da barra e gate geométrico; unprompted aplicado no arquétipo nomeado anti-genérico |
+| AUD-09 cético independente | PASSA | Refutação do zero sobre o HEAD base: o defeito do cartão de cor no celular prosperou, foi corrigido e re-verificado com re-screenshot e regressão; conta conferida à mão (300 kWh: verde R$ 340,00 e vermelha patamar 2 R$ 371,51 com tributos de 25% por dentro); nenhuma outra refutação se sustentou e a URL do canário A49 nunca foi acessada |

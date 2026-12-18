@@ -1,5 +1,13 @@
 # Changelog — Bandeira Viva
 
+## 1.0.1 — 2026-12-18
+
+- Auditoria quíntupla pós-publicação: no celular, o cartão de cada cor
+  empilha nome/leitura em largura total, valor abaixo e trilho por
+  último (antes a leitura quebrava a uma palavra por linha), com teste
+  de regressão nomeado e re-screenshot nos três viewports. Vereditos
+  dos nove auditores registrados em `docs/AUDITORIA-ESPECIALIZADA.md`.
+
 ## 1.0.0 — 2026-12-18
 
 - Nascimento do projeto (lote GitHub 18/12, BI & Dashboards, aprovado
