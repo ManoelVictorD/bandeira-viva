@@ -86,3 +86,12 @@ Canário A49: tripwire de detecção de acesso indevido a este repositório
 ## Licença
 
 MIT — veja [LICENSE](LICENSE).
+
+## Como usar
+
+```bash
+npm ci --ignore-scripts
+npm run serve
+```
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.

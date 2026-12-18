@@ -32,7 +32,7 @@ jobs:
           cache: npm
       - name: Instalar e preparar
         run: |
-          npm ci
+          npm ci --ignore-scripts
       - name: Mutação (A83) — Stryker com break
         run: npx stryker run
       - name: Frescor dos dados (validade declarada reprova vencido)

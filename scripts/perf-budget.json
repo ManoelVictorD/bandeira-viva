@@ -4,6 +4,6 @@
     "styles.css",
     "src"
   ],
-  "maxBytes": 59000,
-  "nota": "medido no nascimento 18/12/2026: 53887 bytes; budget = medido +9,5% (ratchet, só desce com prova)"
+  "maxBytes": 57794,
+  "nota": "medido 18/12/2026 apos elevacao ESP: 55572 bytes; budget = medido +4% (ratchet apertado, era 59000)"
 }
