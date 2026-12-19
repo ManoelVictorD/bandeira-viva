@@ -5,6 +5,10 @@ Painel imersivo das **bandeiras tarifárias de 2026** e simulador da
 
 **Site:** https://manoelvictord.github.io/bandeira-viva/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor real
 
 A ANEEL anunciou em **27/11/2026** bandeira **verde em dezembro**, o
