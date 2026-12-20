@@ -114,6 +114,6 @@ pré-renderizado no HTML") e contrato de estados atualizado em
 `tests/ui-estados.test.js`. Re-verificação local sem interceptação:
 CLS 0,000 desktop e 0,000 mobile nas 3 repetições, console zero,
 suíte 58/58, lint e format-check verdes, perf-budget dentro do teto.
-AUD-04 PASSA após correção; demais auditores sem alteração nesta
+AUD-04 acessibilidade/performance PASSA após correção, evidência: CLS desktop 0,418 para 0,000 e mobile 0,590 para 0,000 (re-verificação local sem interceptação, 3 repetições por viewport, 20/12/2026, console zero), regressão em `tests/regressao-nascimento.test.js` ("CLS AUD-04: estado inicial pré-renderizado no HTML"); demais auditores sem alteração nesta
 frente (disciplinas A98–A106 mantidas). A URL do canário A49 nunca
 foi acessada.
