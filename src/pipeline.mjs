@@ -1,4 +1,4 @@
-// pipeline.mjs — ingestão defensiva do consumo mensal do usuário
+// pipeline.mjs, ingestão defensiva do consumo mensal do usuário
 // (CSV local).
 //
 // Formato: mes;consumo_kwh  (uma linha por mês de 2026, cabeçalho

@@ -1,4 +1,4 @@
-// data.mjs — dados oficiais das bandeiras tarifárias de 2026 (ANEEL),
+// data.mjs, dados oficiais das bandeiras tarifárias de 2026 (ANEEL),
 // com fonte e data em cada número. Fonte única: o painel, os testes e
 // o exportador leem daqui; data/ é gerado a partir deste arquivo.
 //
@@ -6,10 +6,10 @@
 // terceiro mês seguido sem acréscimo), registrado na análise de mercado
 // de 16/12/2026. Valores adicionais por 100 kWh conforme a tabela de
 // bandeiras vigente citada na mesma análise. A cor de janeiro/2027 é
-// anunciada em 23/12/2026 — até lá, janeiro é cenário, nunca fato.
+// anunciada em 23/12/2026, até lá, janeiro é cenário, nunca fato.
 
 export const FONTE_ANEEL = Object.freeze({
-  nome: "ANEEL — anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
+  nome: "ANEEL, anúncio das bandeiras tarifárias (bandeira verde em dezembro/2026)",
   data: "27/11/2026",
   periodo: "janeiro a dezembro de 2026",
   tipo: "primaria",
@@ -132,7 +132,7 @@ export const KPIS = Object.freeze([
 
 // Tarifas de exemplo da distribuidora (energia + distribuição, sem
 // tributos), editáveis no simulador. São valores iniciais de referência
-// para o cálculo — a tarifa real é a da fatura de cada consumidor, por
+// para o cálculo, a tarifa real é a da fatura de cada consumidor, por
 // isso o painel manda conferir e editar, nunca afirma uma tarifa
 // oficial de distribuidora específica sem fonte própria.
 export const TARIFAS_EXEMPLO = Object.freeze([
@@ -141,7 +141,7 @@ export const TARIFAS_EXEMPLO = Object.freeze([
     nome: "Exemplo tarifa baixa",
     energiaKwh: 0.34,
     distribuicaoKwh: 0.31,
-    fonte: "Valor inicial editável de referência — confira a tarifa na sua fatura",
+    fonte: "Valor inicial editável de referência, confira a tarifa na sua fatura",
     dataFonte: "18/12/2026",
   },
   {
@@ -149,7 +149,7 @@ export const TARIFAS_EXEMPLO = Object.freeze([
     nome: "Exemplo tarifa média",
     energiaKwh: 0.42,
     distribuicaoKwh: 0.43,
-    fonte: "Valor inicial editável de referência — confira a tarifa na sua fatura",
+    fonte: "Valor inicial editável de referência, confira a tarifa na sua fatura",
     dataFonte: "18/12/2026",
   },
   {
@@ -157,7 +157,7 @@ export const TARIFAS_EXEMPLO = Object.freeze([
     nome: "Exemplo tarifa alta",
     energiaKwh: 0.52,
     distribuicaoKwh: 0.53,
-    fonte: "Valor inicial editável de referência — confira a tarifa na sua fatura",
+    fonte: "Valor inicial editável de referência, confira a tarifa na sua fatura",
     dataFonte: "18/12/2026",
   },
 ]);
@@ -187,5 +187,5 @@ export const LIMITES = Object.freeze({
 export const AVISO =
   "Estimativa educativa: a conta real depende da tarifa da sua distribuidora, " +
   "da classe de consumo, dos tributos do seu estado e de encargos como a CIP. " +
-  "A cor de janeiro/2027 só é oficial no anúncio da ANEEL de 23/12/2026 — " +
+  "A cor de janeiro/2027 só é oficial no anúncio da ANEEL de 23/12/2026, " +
   "confira a sua fatura e o anúncio antes de decidir qualquer coisa.";

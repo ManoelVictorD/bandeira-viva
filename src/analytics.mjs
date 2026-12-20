@@ -1,11 +1,11 @@
-// analytics.mjs — matemática da conta de luz do bandeira-viva.
+// analytics.mjs, matemática da conta de luz do bandeira-viva.
 //
 // Conta estimada = energia + distribuição + bandeira, com tributos
 // estimados "por dentro" (total = subtotal / (1 - t), como ICMS e
 // PIS/COFINS incidem na fatura) + CIP fixa opcional. A bandeira é o
 // adicional por 100 kWh da cor × consumo/100, antes de tributos.
 // Toda entrada é validada contra LIMITES; valor fora do limite ou não
-// finito lança RangeError — a interface mostra o erro em texto, nunca
+// finito lança RangeError, a interface mostra o erro em texto, nunca
 // um número silenciosamente errado.
 import { CORES, LIMITES, MESES_2026 } from "./data.mjs";
 
@@ -142,7 +142,7 @@ export function formatarPct(valor, casas = 2) {
   return `${valor.toFixed(casas).replace(".", ",")}%`;
 }
 
-// Adicional por 100 kWh com 3 casas (R$ 1,885 — a casa do milésimo é
+// Adicional por 100 kWh com 3 casas (R$ 1,885, a casa do milésimo é
 // parte do valor oficial, arredondar para 2 esconderia dinheiro).
 export function formatarAdicional100(valor) {
   exigir(Number.isFinite(valor), "valor não finito");
@@ -192,7 +192,7 @@ export function validarMeses(meses) {
 // Exportações (texto e CSV com ; e vírgula decimal pt-BR).
 export function gerarResumoTexto(entrada, cenarios, aviso) {
   const linhas = [
-    "BANDEIRA VIVA — conta de janeiro/2027 por cenário de bandeira (estimativa)",
+    "BANDEIRA VIVA: conta de janeiro/2027 por cenário de bandeira (estimativa)",
     `Consumo: ${formatarNumero(entrada.consumoKwh)} kWh`,
     ...cenarios.map((c) =>
       `${c.nome}: conta estimada ${formatarBRL(c.total)} (bandeira ${formatarBRL(c.bandeira)} antes de tributos; +${formatarBRL(c.diferencaVerde)} contra a verde)`),

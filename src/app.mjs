@@ -1,4 +1,4 @@
-// app.mjs — interface. Sem HTML injetado: textContent + createElement.
+// app.mjs, interface. Sem HTML injetado: textContent + createElement.
 import {
   ano2026, cenariosJaneiro, corPorId, diasParaAnuncio, formatarAdicional100,
   formatarBRL, formatarNumero, formatarPct, fracaoBarra, gerarCsvCenarios,
@@ -34,7 +34,7 @@ $("contagem").textContent = dias > 1
     ? `Falta 1 dia para o anúncio da bandeira de janeiro/2027 (${ANUNCIO_JANEIRO.data})`
     : dias === 0
       ? `Hoje (${ANUNCIO_JANEIRO.data}) a ANEEL anuncia a bandeira de janeiro/2027`
-      : `O anúncio de janeiro/2027 estava previsto para ${ANUNCIO_JANEIRO.data} — confira a cor oficial na ANEEL`;
+      : `O anúncio de janeiro/2027 estava previsto para ${ANUNCIO_JANEIRO.data}, confira a cor oficial na ANEEL`;
 $("hero-fonte").textContent =
   `Fonte dos números do ano: ${FONTE_ANEEL.nome}, ${FONTE_ANEEL.data} (período: ${FONTE_ANEEL.periodo}).`;
 
@@ -121,7 +121,7 @@ function renderizarAno(consumoKwh) {
   const ano = ano2026(consumoKwh);
   $("ano-resumo").textContent =
     `No seu consumo de ${formatarNumero(consumoKwh)} kWh por mês, a bandeira somou ` +
-    `${formatarBRL(ano.totalReal)} em 2026 (antes de tributos) — só os ${ano.mesesAmarelos} meses amarelos. ` +
+    `${formatarBRL(ano.totalReal)} em 2026 (antes de tributos), só os ${ano.mesesAmarelos} meses amarelos. ` +
     `Se o ano inteiro fosse vermelha patamar 2, seriam ${formatarBRL(ano.totalVermelha2)}: ` +
     `o ano sem vermelha evitou ${formatarBRL(ano.custoEvitado)} de acréscimo.`;
 }
@@ -154,7 +154,7 @@ function renderizarSimulacao() {
     el("span", "grande", formatarBRL(verde.total)),
     el("span", "rotulo",
       `Se vier vermelha patamar 2, sobe para ${formatarBRL(pior.total)} ` +
-      `(+${formatarBRL(pior.diferencaVerde)}). A bandeira seria ${formatarPct(pior.pesoBandeiraPct, 1)} da conta — ` +
+      `(+${formatarBRL(pior.diferencaVerde)}). A bandeira seria ${formatarPct(pior.pesoBandeiraPct, 1)} da conta, ` +
       "a tarifa da distribuidora pesa mais."),
   );
   caixa.append(faixa);
@@ -187,7 +187,7 @@ function renderizarCenarios(cenarios) {
     for (const texto of [
       c.nome, formatarBRL(c.energia), formatarBRL(c.distribuicao), formatarBRL(c.bandeira),
       formatarBRL(c.tributos), formatarBRL(c.total),
-      c.diferencaVerde === 0 ? "—" : `+${formatarBRL(c.diferencaVerde)}`,
+      c.diferencaVerde === 0 ? "R$ 0,00" : `+${formatarBRL(c.diferencaVerde)}`,
     ]) tr.append(el("td", null, texto));
     corpo.append(tr);
   }
@@ -293,7 +293,7 @@ const vermelha2 = corPorId("vermelha-2");
 const ITENS_CHECKLIST = [
   `Confira o anúncio da ANEEL em ${ANUNCIO_JANEIRO.data}: é ele que define a cor oficial de janeiro/2027, não previsão.`,
   `Compare o acréscimo na sua fatura com os valores oficiais: amarela ${formatarAdicional100(amarela.adicional100)} e vermelha patamar 2 ${formatarAdicional100(vermelha2.adicional100)} por 100 kWh, antes de tributos (ANEEL, ${FONTE_ANEEL.data}).`,
-  "Pegue as tarifas de energia e distribuição da sua fatura e rode o simulador com elas — os exemplos do painel são só ponto de partida editável.",
+  "Pegue as tarifas de energia e distribuição da sua fatura e rode o simulador com elas, os exemplos do painel são só ponto de partida editável.",
   "Olhe o consumo em kWh, não só o valor em reais: é o consumo que multiplica tarifa e bandeira.",
   "Se a conta subir sem a bandeira mudar, procure reajuste da distribuidora, tributos ou CIP antes de culpar a cor do mês.",
   "Desconfie de mensagem pedindo pagamento para “evitar corte” ou “trocar a bandeira”: a bandeira é definida pela ANEEL e cobrada na fatura, nunca por link.",
