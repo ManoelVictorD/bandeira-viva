@@ -16,3 +16,4 @@
 10096	IGNORE	(Timestamp Disclosure: timestamp publico de asset estatico, sem dado sensivel)
 10109	IGNORE	(Modern Web Application: informativo, app estatico publico sem sessao)
 10027	IGNORE	(Comentario suspeito: falso positivo pt-BR; codigo publico)
+10031	IGNORE	(Atributo controlavel: falso positivo provado 20/12/2026, valores padrao pre-renderizados no HTML, sem reflexao de query, JS so textContent/createElement sem innerHTML, CSP fechada; gate HIGH continua)
