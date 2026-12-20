@@ -42,6 +42,8 @@ describe("estados da interface (A95)", () => {
   it("erro de validação segue com role alert no HTML", () => {
     const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
     assert.match(html, /id="sim-erro" class="erro" role="alert"/);
-    assert.match(html, /aria-busy="true"/); // skeleton inicial do resultado
+    // Estado inicial pré-renderizado (CLS AUD-04, 20/12/2026): o resultado
+    // já nasce pronto no HTML, sem skeleton que expande após a pintura.
+    assert.match(html, /id="sim-resultado"[^>]*aria-busy="false"/);
   });
 });

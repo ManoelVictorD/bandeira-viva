@@ -40,6 +40,7 @@ $("hero-fonte").textContent =
 
 // --- KPIs oficiais -----------------------------------------------------------
 const kpis = $("kpis");
+kpis.replaceChildren(); // estado inicial pré-renderizado no HTML (CLS AUD-04)
 for (const k of KPIS) {
   const card = el("article", "kpi");
   card.append(
@@ -53,6 +54,7 @@ for (const k of KPIS) {
 
 // --- Ano mês a mês -------------------------------------------------------------
 const meses = $("meses");
+meses.replaceChildren();
 for (const m of MESES_2026) {
   const cor = corPorId(m.corId);
   const bloco = el("article", "mes");
@@ -68,6 +70,7 @@ for (const m of MESES_2026) {
 // --- Quanto custa cada cor ------------------------------------------------------
 const teto = Math.max(...CORES.map((c) => c.adicional100));
 const cores = $("cores");
+cores.replaceChildren();
 for (const c of CORES) {
   const linha = el("div", "cor");
   linha.dataset.cor = c.id;
@@ -296,6 +299,7 @@ const ITENS_CHECKLIST = [
   "Desconfie de mensagem pedindo pagamento para “evitar corte” ou “trocar a bandeira”: a bandeira é definida pela ANEEL e cobrada na fatura, nunca por link.",
 ];
 const lista = $("checklist");
+lista.replaceChildren();
 for (const item of ITENS_CHECKLIST) {
   const li = el("li");
   const rotulo = el("label");

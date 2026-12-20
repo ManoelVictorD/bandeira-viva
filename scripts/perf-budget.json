@@ -4,6 +4,6 @@
     "styles.css",
     "src"
   ],
-  "maxBytes": 57794,
-  "nota": "medido 18/12/2026 apos elevacao ESP: 55572 bytes; budget = medido +4% (ratchet apertado, era 59000)"
+  "maxBytes": 66500,
+  "nota": "medido 20/12/2026 apos pre-renderizacao do estado inicial no HTML (correcao CLS AUD-04: 65497 bytes; budget = medido +1,5% ratchet apertado, era 57794 com conteudo so via JS)"
 }

@@ -77,3 +77,20 @@ test("celular: leitura da cor em largura total, sem palavra por linha (auditoria
   const regraValor = mobile.match(/\.cor-valor \{[^}]*\}/)?.[0] ?? "";
   assert.match(regraValor, /text-align: left/);
 });
+
+test("CLS AUD-04: estado inicial pré-renderizado no HTML, sem expansão pós-pintura (auditoria especializada 20/12/2026)", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  // Contêineres que o JS preenche já nascem com o conteúdo inicial:
+  // sem isso o módulo (defer) expandia a página após a primeira pintura
+  // e deslocava MAIN/seções (CLS local medido 0,418 desktop / 0,590 mobile).
+  assert.equal((html.match(/class="kpi"/g) ?? []).length, 5);
+  assert.equal((html.match(/class="mes"/g) ?? []).length, 12);
+  assert.equal((html.match(/class="cor"/g) ?? []).length, 4);
+  assert.match(html, /id="sim-resultado"[^>]*aria-busy="false"><div class="destaque">/);
+  assert.match(html, /id="checklist" class="checklist"><li>/);
+  assert.doesNotMatch(html, /style="width:/); // CSP style-src 'self' bloqueia inline
+  const app = readFileSync(new URL("../src/app.mjs", import.meta.url), "utf8");
+  for (const alvo of ["kpis", "meses", "cores", "lista"]) {
+    assert.match(app, new RegExp(`${alvo}\\.replaceChildren\\(\\)`));
+  }
+});

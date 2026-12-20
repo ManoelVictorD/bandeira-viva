@@ -90,3 +90,30 @@ viewports, orçamento de performance).
 | AUD-07 full-stack/contratos | PASSA | N/A justificado por superfície inexistente: sem servidor nem integração cliente-servidor (painel estático); o contrato interno CSV/JSON é validado por teste na importação e na exportação |
 | AUD-08 arsenal/referências | PASSA | Cadeia referência, decisão e evidência conferida em docs/ARSENAL-2026-12-18.md: evidence-dev (BI como código) aplicado em src/data.mjs com data/ gerado e teste de frescor; style-dictionary aplicado nos tokens CSS com docs/DESIGN.md; lightweight-charts recusado com motivo próprio em favor de barras leves com valor fora da barra e gate geométrico; unprompted aplicado no arquétipo nomeado anti-genérico |
 | AUD-09 cético independente | PASSA | Refutação do zero sobre o HEAD base: o defeito do cartão de cor no celular prosperou, foi corrigido e re-verificado com re-screenshot e regressão; conta conferida à mão (300 kWh: verde R$ 340,00 e vermelha patamar 2 R$ 371,51 com tributos de 25% por dentro); nenhuma outra refutação se sustentou e a URL do canário A49 nunca foi acessada |
+
+## Auditoria especializada — confirmação CLS AUD-04 — 20/12/2026
+
+AUD-04 NÃO PASSA → corrigido na mesma passada. A captura viva
+interceptada apontou CLS alto; a regra da passada anterior exige
+confirmação servindo local sem interceptação. Confirmação local
+(artefato da raiz servido em 127.0.0.1, Playwright/Chromium headless,
+3 repetições por viewport, soma de `layout-shift` sem entrada do
+usuário): desktop 1440×900 CLS 0,418 e mobile 390×844 CLS 0,590,
+deslocando MAIN/seções. Causa raiz: o estado inicial (contagem,
+fonte do hero, KPIs, meses, cores, resultado da simulação, cenários,
+checklist e fontes) só era renderizado pelo módulo JS deferido após a
+primeira pintura, expandindo contêineres vazios e empurrando o
+conteúdo visível. Correção na causa: estado inicial pré-renderizado
+no `index.html` (idêntico ao que o JS monta; valores padrão nos
+campos), JS substituindo com `replaceChildren()` sem duplicar,
+larguras das barras de cor em CSS (a CSP `style-src 'self'` bloqueia
+`style` inline) e orçamento de bytes recalibrado com nota datada
+(65.497 bytes medidos, teto 66.500). Regressão nomeada em
+`tests/regressao-nascimento.test.js` ("CLS AUD-04: estado inicial
+pré-renderizado no HTML") e contrato de estados atualizado em
+`tests/ui-estados.test.js`. Re-verificação local sem interceptação:
+CLS 0,000 desktop e 0,000 mobile nas 3 repetições, console zero,
+suíte 58/58, lint e format-check verdes, perf-budget dentro do teto.
+AUD-04 PASSA após correção; demais auditores sem alteração nesta
+frente (disciplinas A98–A106 mantidas). A URL do canário A49 nunca
+foi acessada.

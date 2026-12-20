@@ -132,6 +132,11 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem) 3rem
 .cor-leitura { color: var(--tinta-suave); font-size: .9rem; margin: .2rem 0 0; }
 .cor-trilho { background: #efe3c8; border-radius: 999px; height: 26px; overflow: hidden; }
 .cor-barra { height: 100%; border-radius: 999px; min-width: 0; }
+/* Largura inicial pré-renderizada (CLS AUD-04); o JS recalcula via CSSOM. */
+.cor[data-cor="verde"] .cor-barra { width: 0%; }
+.cor[data-cor="amarela"] .cor-barra { width: 23.9%; }
+.cor[data-cor="vermelha-1"] .cor-barra { width: 56.7%; }
+.cor[data-cor="vermelha-2"] .cor-barra { width: 100%; }
 .cor[data-cor="verde"] .cor-barra { background: var(--verde-vivo); }
 .cor[data-cor="amarela"] .cor-barra { background: var(--amarelo-vivo); }
 .cor[data-cor="vermelha-1"] .cor-barra { background: #d95f4b; }
