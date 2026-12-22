@@ -144,7 +144,7 @@ test("exportações: resumo e CSV com vírgula decimal pt-BR", () => {
 // Mutação (A83, fechamento 22/12): mensagens exatas e fronteiras, para
 // mutante de string/operador/condição não sobreviver trocando o texto
 // que a pessoa lê ou aceitando/rejeitando o valor da borda.
-const semNbsp = (s) => s.replace(/\s/g, " ");
+const semNbsp = (s) => s.replace(/\u00a0/g, " ");
 const erroExato = (fn, mensagem) =>
   assert.throws(fn, (e) => e instanceof RangeError && e.message === mensagem);
 
