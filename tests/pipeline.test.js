@@ -77,3 +77,70 @@ test("CSV vazio: nenhuma linha, nenhum erro, total zero", () => {
   assert.deepEqual(rejeitadas, []);
   assert.equal(totalBandeira, 0);
 });
+
+// Mutação (A83, fechamento 22/12): gramática do número pt-BR e tetos
+// nas fronteiras exatas, rejeitada com número e motivo exatos.
+test("mutação: parseNumeroBR gramática completa, sem aceitar ambíguo", () => {
+  assert.equal(parseNumeroBR(" 42,00 "), 42);
+  assert.equal(parseNumeroBR("R$1.234,56"), 1234.56);
+  assert.equal(parseNumeroBR("1R$ 000"), null);
+  assert.equal(parseNumeroBR("12.345,67"), 12345.67);
+  assert.equal(parseNumeroBR("1.234.567,89"), 1234567.89);
+  assert.equal(parseNumeroBR("12.345.678"), 12345678);
+  assert.equal(parseNumeroBR("1234"), 1234);
+  assert.equal(parseNumeroBR("1234,56"), 1234.56);
+  assert.equal(parseNumeroBR("+1.5"), null);
+  assert.equal(parseNumeroBR("1.5e3"), null);
+  assert.equal(parseNumeroBR("1.55"), 1.55);
+  assert.equal(parseNumeroBR("1234.567"), 1234.567);
+  assert.equal(parseNumeroBR("1.2345"), 1.2345);
+  assert.equal(parseNumeroBR("12.345"), 12345);
+  assert.equal(parseNumeroBR("1.234.567"), 1234567);
+  assert.equal(parseNumeroBR("-1.234"), -1234);
+});
+
+test("mutação: parseMes só aceita 1-12 ou nome, sem prefixo/sufixo", () => {
+  assert.equal(parseMes("+1"), null);
+  assert.equal(parseMes("1.0"), null);
+  assert.equal(parseMes("0"), null);
+  assert.equal(parseMes("13"), null);
+  assert.equal(parseMes("12"), 12);
+});
+
+test("mutação: CSV tetos exatos e rejeitada com número/motivo exatos", () => {
+  assert.deepEqual(parseCsvConsumo(null),
+    { meses: [], rejeitadas: [], erro: "conteúdo inválido" });
+  assert.deepEqual(parseCsvConsumo("x".repeat(MAX_BYTES_CSV + 1)),
+    { meses: [], rejeitadas: [], erro: "arquivo acima do teto de 1 MB" });
+  const noTetoBytes = parseCsvConsumo("x".repeat(MAX_BYTES_CSV));
+  assert.equal(noTetoBytes.erro, null);
+  assert.deepEqual(noTetoBytes.rejeitadas,
+    [{ numero: 1, motivo: "esperado mes;consumo_kwh" }]);
+  assert.deepEqual(parseCsvConsumo(Array(501).fill("1;100").join("\n")),
+    { meses: [], rejeitadas: [], erro: "acima do teto de 500 linhas" });
+  const noTetoLinhas = parseCsvConsumo(Array(500).fill("x").join("\n"));
+  assert.equal(noTetoLinhas.erro, null);
+  assert.equal(noTetoLinhas.rejeitadas.length, 500);
+  assert.deepEqual(noTetoLinhas.rejeitadas[499],
+    { numero: 500, motivo: "esperado mes;consumo_kwh" });
+
+  const comBrancos = parseCsvConsumo("1;100\n   \n2;200");
+  assert.deepEqual(comBrancos.meses,
+    [{ mesNumero: 1, consumoKwh: 100 }, { mesNumero: 2, consumoKwh: 200 }]);
+  assert.deepEqual(comBrancos.rejeitadas, []);
+  assert.deepEqual(parseCsvConsumo(" mes ; consumo_kwh \n1;100").rejeitadas, []);
+  assert.deepEqual(parseCsvConsumo("1;100\nmes;consumo_kwh").rejeitadas,
+    [{ numero: 2, motivo: "mês inválido (use 1–12 ou o nome do mês)" }]);
+  assert.deepEqual(parseCsvConsumo("xmes;consumo_kwh\n1;100").rejeitadas,
+    [{ numero: 1, motivo: "mês inválido (use 1–12 ou o nome do mês)" }]);
+  assert.deepEqual(parseCsvConsumo("mesx;consumo_kwh\n1;100").rejeitadas,
+    [{ numero: 1, motivo: "mês inválido (use 1–12 ou o nome do mês)" }]);
+  assert.deepEqual(parseCsvConsumo("mes;consumo_kwh\n1;100\n2;abc").rejeitadas,
+    [{ numero: 3, motivo: "consumo_kwh fora da faixa aceita" }]);
+  assert.deepEqual(parseCsvConsumo("1;1\n2;100000").meses,
+    [{ mesNumero: 1, consumoKwh: 1 }, { mesNumero: 2, consumoKwh: 100000 }]);
+  assert.deepEqual(parseCsvConsumo("1;0").rejeitadas,
+    [{ numero: 1, motivo: "consumo_kwh fora da faixa aceita" }]);
+  assert.deepEqual(parseCsvConsumo("1;100001").rejeitadas,
+    [{ numero: 1, motivo: "consumo_kwh fora da faixa aceita" }]);
+});

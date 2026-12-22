@@ -140,3 +140,140 @@ test("exportações: resumo e CSV com vírgula decimal pt-BR", () => {
   assert.match(linhas[0], /^cenario;adicional_100kwh_brl;/);
   assert.match(linhas[4], /^Vermelha patamar 2;7,88;/);
 });
+
+// Mutação (A83, fechamento 22/12): mensagens exatas e fronteiras, para
+// mutante de string/operador/condição não sobreviver trocando o texto
+// que a pessoa lê ou aceitando/rejeitando o valor da borda.
+const semNbsp = (s) => s.replace(/\s/g, " ");
+const erroExato = (fn, mensagem) =>
+  assert.throws(fn, (e) => e instanceof RangeError && e.message === mensagem);
+
+test("mutação: mensagens exatas de erro de domínio", () => {
+  erroExato(() => corPorId("roxa"), "cor de bandeira desconhecida: roxa");
+  erroExato(() => adicionalBandeira(-1, "verde"), "consumo não pode ser negativo");
+  erroExato(() => adicionalBandeira(NaN, "verde"), "consumo não pode ser negativo");
+  erroExato(() => ano2026(-1), "consumo não pode ser negativo");
+  erroExato(() => ano2026(NaN), "consumo não pode ser negativo");
+  erroExato(() => diasParaAnuncio("lixo", "2026-12-23"), "data inválida");
+  erroExato(() => diasParaAnuncio("2026-12-18", "lixo"), "data inválida");
+  erroExato(() => fracaoBarra(-1, 10), "valor não pode ser negativo");
+  erroExato(() => fracaoBarra(NaN, 10), "valor não pode ser negativo");
+  erroExato(() => fracaoBarra(1, 0), "teto deve ser positivo");
+  erroExato(() => fracaoBarra(1, NaN), "teto deve ser positivo");
+  erroExato(() => formatarBRL(NaN), "valor não finito");
+  erroExato(() => formatarNumero(Infinity), "valor não finito");
+  erroExato(() => formatarPct(NaN), "valor não finito");
+  erroExato(() => formatarAdicional100(undefined), "valor não finito");
+  assert.equal(formatarNumero(1.6), "2");
+  assert.equal(formatarNumero(1.4), "1");
+});
+
+test("mutação: validarSimulacao nas fronteiras exatas, mensagem por campo", () => {
+  assert.deepEqual(validarSimulacao({ ...PADRAO, consumoKwh: 1 }), []);
+  assert.deepEqual(validarSimulacao({ ...PADRAO, consumoKwh: 100000 }), []);
+  assert.deepEqual(validarSimulacao({ ...PADRAO, consumoKwh: 0.999 }),
+    ["Consumo deve ficar entre 1 e 100.000 kWh."]);
+  assert.deepEqual(validarSimulacao({ ...PADRAO, consumoKwh: 100001 }),
+    ["Consumo deve ficar entre 1 e 100.000 kWh."]);
+  assert.deepEqual(validarSimulacao({ ...PADRAO, energiaKwh: 0, distribuicaoKwh: 5 }), []);
+  assert.deepEqual(
+    validarSimulacao({ ...PADRAO, energiaKwh: -0.01 }).map(semNbsp),
+    ["Tarifa de energia deve ficar entre R$ 0,00 e R$ 5,00 por kWh."]);
+  assert.deepEqual(
+    validarSimulacao({ ...PADRAO, energiaKwh: 5.01 }).map(semNbsp),
+    ["Tarifa de energia deve ficar entre R$ 0,00 e R$ 5,00 por kWh."]);
+  assert.deepEqual(
+    validarSimulacao({ ...PADRAO, distribuicaoKwh: -0.01 }).map(semNbsp),
+    ["Tarifa de distribuição deve ficar entre R$ 0,00 e R$ 5,00 por kWh."]);
+  assert.deepEqual(
+    validarSimulacao({ ...PADRAO, distribuicaoKwh: 5.01 }).map(semNbsp),
+    ["Tarifa de distribuição deve ficar entre R$ 0,00 e R$ 5,00 por kWh."]);
+  assert.deepEqual(validarSimulacao({ ...PADRAO, tributosPct: 0 }), []);
+  assert.deepEqual(validarSimulacao({ ...PADRAO, tributosPct: 60 }), []);
+  for (const tributosPct of [-1, 61, NaN, Infinity]) {
+    assert.deepEqual(validarSimulacao({ ...PADRAO, tributosPct }),
+      ["Tributos estimados devem ficar entre 0% e 60%."]);
+  }
+  assert.deepEqual(validarSimulacao({ ...PADRAO, cip: 10000 }), []);
+  for (const cip of [-1, 10001, NaN]) {
+    assert.deepEqual(validarSimulacao({ ...PADRAO, cip }).map(semNbsp),
+      ["CIP deve ficar entre R$ 0,00 e R$ 10.000,00."]);
+  }
+  erroExato(
+    () => decomporConta({ ...PADRAO, consumoKwh: 0, tributosPct: 61 }, "verde"),
+    "Consumo deve ficar entre 1 e 100.000 kWh. Tributos estimados devem ficar entre 0% e 60%.");
+});
+
+test("mutação: peso da bandeira com total zero é zero, nunca NaN", () => {
+  const conta = decomporConta(
+    { consumoKwh: 1, energiaKwh: 0, distribuicaoKwh: 0, tributosPct: 0, cip: 0 },
+    "verde");
+  assert.equal(conta.total, 0);
+  assert.equal(conta.pesoBandeiraPct, 0);
+});
+
+test("mutação: validarKpis/Cores/Meses com problema exato por causa", () => {
+  const kpi = { id: "a", rotulo: "r", valor: "v", fonte: "f", dataFonte: "d" };
+  assert.deepEqual(validarKpis([kpi, kpi]), ["KPI com id ausente/duplicado: a"]);
+  assert.deepEqual(validarKpis([{ rotulo: "r", valor: "v", fonte: "f", dataFonte: "d" }]),
+    ["KPI com id ausente/duplicado: undefined"]);
+  assert.deepEqual(validarKpis([{ ...kpi, rotulo: "" }]), ["KPI a sem rótulo/valor"]);
+  assert.deepEqual(validarKpis([{ ...kpi, valor: "" }]), ["KPI a sem rótulo/valor"]);
+  assert.deepEqual(validarKpis([{ ...kpi, fonte: "" }]), ["KPI a sem fonte/data"]);
+  assert.deepEqual(validarKpis([{ ...kpi, dataFonte: "" }]), ["KPI a sem fonte/data"]);
+
+  const verde = { id: "verde", adicional100: 0, fonte: "f", dataFonte: "d" };
+  const amarela = { id: "amarela", adicional100: 1.885, fonte: "f", dataFonte: "d" };
+  assert.deepEqual(validarCores([amarela, verde]), []);
+  assert.deepEqual(validarCores([verde, verde]), ["Cor com id ausente/duplicado: verde"]);
+  assert.deepEqual(validarCores([{ adicional100: 0, fonte: "f", dataFonte: "d" }, verde]),
+    ["Cor com id ausente/duplicado: undefined"]);
+  assert.deepEqual(validarCores([verde, { ...amarela, adicional100: 20 }]), []);
+  for (const adicional100 of [-0.1, 20.1, NaN]) {
+    assert.deepEqual(validarCores([verde, { ...amarela, adicional100 }]),
+      [`Adicional fora da faixa plausível: amarela ${adicional100}`]);
+  }
+  assert.deepEqual(validarCores([verde, { ...amarela, fonte: "" }]),
+    ["Cor amarela sem fonte/data"]);
+  assert.deepEqual(validarCores([verde, { ...amarela, dataFonte: "" }]),
+    ["Cor amarela sem fonte/data"]);
+  assert.deepEqual(validarCores([{ ...verde, adicional100: 1 }]),
+    ["Bandeira verde tem que ter adicional zero"]);
+  assert.deepEqual(validarCores([amarela]), ["Bandeira verde tem que ter adicional zero"]);
+
+  const meses = Array.from({ length: 12 }, (_, i) => ({
+    numero: i + 1, mes: `m${i + 1}`, corId: "verde", fonte: "f", dataFonte: "d",
+  }));
+  assert.deepEqual(validarMeses(meses), []);
+  assert.deepEqual(validarMeses(meses.slice(0, 11)), ["Esperados 12 meses, vieram 11"]);
+  assert.deepEqual(
+    validarMeses(meses.map((m, i) => (i === 0 ? { ...m, numero: 2 } : m))),
+    ["Mês fora de ordem: m1"]);
+  assert.deepEqual(
+    validarMeses(meses.map((m, i) => (i === 0 ? { ...m, corId: "roxa" } : m))),
+    ["Mês m1 com cor desconhecida: roxa"]);
+  assert.deepEqual(
+    validarMeses(meses.map((m, i) => (i === 0 ? { ...m, fonte: "" } : m))),
+    ["Mês m1 sem fonte/data"]);
+  assert.deepEqual(
+    validarMeses(meses.map((m, i) => (i === 0 ? { ...m, dataFonte: "" } : m))),
+    ["Mês m1 sem fonte/data"]);
+});
+
+test("mutação: resumo e CSV exatos, linha a linha", () => {
+  const cenario = {
+    nome: "Verde", adicional100: 0, energia: 126, distribuicao: 129,
+    bandeira: 0, tributos: 85, cip: 0, total: 340, diferencaVerde: 0,
+  };
+  assert.equal(
+    semNbsp(gerarResumoTexto({ consumoKwh: 1000 }, [cenario], "AVISO")),
+    "BANDEIRA VIVA: conta de janeiro/2027 por cenário de bandeira (estimativa)\n" +
+    "Consumo: 1.000 kWh\n" +
+    "Verde: conta estimada R$ 340,00 (bandeira R$ 0,00 antes de tributos; " +
+    "+R$ 0,00 contra a verde)\nAVISO");
+  assert.equal(
+    gerarCsvCenarios([cenario]),
+    "cenario;adicional_100kwh_brl;energia_brl;distribuicao_brl;bandeira_brl;" +
+    "tributos_estimados_brl;cip_brl;total_brl;diferenca_contra_verde_brl\n" +
+    "Verde;0,00;126,00;129,00;0,00;85,00;0,00;340,00;0,00\n");
+});
