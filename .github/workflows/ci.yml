@@ -58,6 +58,8 @@ jobs:
           node --check scripts/visual-check.mjs
           node --check scripts/perf-budget.mjs
 
+      - name: Código morto e dependência sem uso (Knip)
+        run: npm run knip
       - name: Typecheck (tsc checkJs)
         run: npm run typecheck
 
