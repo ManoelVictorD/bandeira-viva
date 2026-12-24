@@ -7,14 +7,14 @@ ou conveniência. Enumeração completa das camadas da matriz vigente.
 
 | Camada | Estado | Evidência / justificativa |
 |---|---|---|
-| Unidade | ✅ | 53 testes do runner (`npm test`): analytics, pipeline, fuzz, frescor, segurança, serve, estados, regressão de nascimento |
+| Unidade | ✅ | 81 testes do runner (`npm test`): analytics, pipeline, fuzz, frescor, segurança, serve, estados, regressão de nascimento |
 | Componente | ✅ | teste real em `tests/resolucao-23-12.test.js` (resolução 23/12/2026): componente isolado de estados (carregando, vazio, linha vazia) com documento falso |
 | Integração | ✅ | pipeline CSV completo (`tests/pipeline.test.js`) + ingest/export |
 | Contrato/API | N/A | sem API/back-end; contrato é o CSV de importação, testado no pipeline |
 | Sistema | ✅ | fluxo importar→simular→exportar nos testes + console-check |
 | E2E/UI | ✅ | Playwright headless com interação real (`scripts/console-check.mjs`) local + CI |
 | Acessibilidade | ✅ | axe-core real no navegador (`scripts/axe-check.mjs`), critical/serious reprova; 0 violações no nascimento |
-| Visual/regressão | ✅ | `scripts/visual-check.mjs`: 3 viewports (1440×900, 768×1024, 390×844), regressão pixelmatch com baselines versionadas em `tests/visual-baselines/`, gate de rolagem horizontal e rótulo sobreposto/cortado; screenshots olhados |
+| Visual/regressão | ✅ | `scripts/visual-check.mjs`: 3 viewports (1440×900, 768×1024, 390×844), regressão pixelmatch com baselines versionadas em `tests/visual-baselines/`, relógio congelado na data das baselines (18/12/2026) com prova do texto da contagem, para a comparação não reprovar por calendário (correção de 24/12/2026), gate de rolagem horizontal e rótulo sobreposto/cortado; screenshots olhados |
 | Performance | ✅ | `scripts/perf-budget.mjs`: orçamento de bytes da UI (medido 53.887, budget 59.000) |
 | Carga | N/A | estático no Pages; cálculo local limitado por tetos do parser |
 | Estresse | ✅ | teste real em `tests/resolucao-23-12.test.js` (resolução 23/12/2026): CSV no teto de 500 linhas, acima do teto e acima de 1 MB |

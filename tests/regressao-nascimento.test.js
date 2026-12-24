@@ -94,3 +94,15 @@ test("CLS AUD-04: estado inicial pré-renderizado no HTML, sem expansão pós-pi
     assert.match(app, new RegExp(`${alvo}\\.replaceChildren\\(\\)`));
   }
 });
+
+test("visual determinístico: relógio congelado na data da baseline (24/12/2026)", () => {
+  // A contagem para o anúncio muda com a data real; sem congelar o
+  // relógio, a regressão visual reprova por calendário (tablet 8,89%
+  // e celular 15,33% em 24/12/2026), não por quebra de layout.
+  const visual = readFileSync(new URL("../scripts/visual-check.mjs", import.meta.url), "utf8");
+  assert.match(visual, /page\.clock\.setFixedTime\(new Date\(DATA_BASELINE\)\)/);
+  assert.match(visual, /DATA_BASELINE = "2026-12-18T12:00:00\.000Z"/);
+  assert.match(visual, /contagem fora da data congelada da baseline/);
+  // Teto do CI intacto: congelar a data não afrouxa a comparação.
+  assert.match(visual, /process\.env\.CI \? 0\.02 : 0\.13/);
+});

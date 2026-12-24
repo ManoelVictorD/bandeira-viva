@@ -7,6 +7,12 @@
 // nunca só um deles. Atualizar baseline (só com revisão visual
 // registrada): node scripts/visual-check.mjs --atualizar-baselines
 // Uso: node scripts/visual-check.mjs [--url URL] [--saida DIR]
+// Relógio congelado na data das baselines (18/12/2026): o texto da
+// contagem para o anúncio muda com a data real e, sem congelar, a
+// regressão reprova por calendário, não por layout (24/12/2026:
+// tablet 8,89% e celular 15,33% só pela troca do texto da contagem,
+// com console silencioso e axe aprovados). Congelar a data torna a
+// comparação determinística sem afrouxar o teto nem trocar baseline.
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -56,15 +62,27 @@ const VIEWPORTS = [
   { nome: "celular", width: 390, height: 844 },
 ];
 
+const DATA_BASELINE = "2026-12-18T12:00:00.000Z";
+const CONTAGEM_BASELINE =
+  "Faltam 5 dias para o anúncio da bandeira de janeiro/2027 (23/12/2026)";
+
 const browser = await abrirNavegador();
 const falhas = [];
 try {
   for (const vp of VIEWPORTS) {
     const page = await browser.newPage({ viewport: vp });
+    await page.clock.setFixedTime(new Date(DATA_BASELINE));
     await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
     await page.waitForTimeout(400);
-    const problemas = await page.evaluate(() => {
+    const problemas = await page.evaluate((contagemEsperada) => {
       const achados = [];
+      // Prova do relógio congelado: se a contagem sair da data da
+      // baseline, a comparação visual perde o determinismo e reprova
+      // aqui, com a causa nomeada, em vez de virar diff de pixel.
+      const contagem = document.querySelector("#contagem")?.textContent;
+      if (contagem !== contagemEsperada) {
+        achados.push(`contagem fora da data congelada da baseline: "${contagem}"`);
+      }
       const doc = document.documentElement;
       if (doc.scrollWidth > window.innerWidth + 1) {
         achados.push(`rolagem horizontal: ${doc.scrollWidth}px > ${window.innerWidth}px`);
@@ -101,7 +119,7 @@ try {
         if (!no || no.getBoundingClientRect().height === 0) achados.push(`${seletor} não renderizou`);
       }
       return achados;
-    });
+    }, CONTAGEM_BASELINE);
     for (const p of problemas) falhas.push(`${vp.nome}: ${p}`);
     // Barra de rolagem difere entre Chromium local e Chrome do CI.
     await page.evaluate(() => {
