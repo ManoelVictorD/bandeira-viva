@@ -51,3 +51,29 @@ leitura de arquivo; URL nunca acessada.
   carregada fora de import (leitura do arquivo em `node_modules` ou
   `requireTools`), uso real que o knip não enxerga. Nenhum achado foi
   silenciado sem justificativa e o gate não foi enfraquecido.
+
+## ESP-15 a ESP-21 (2026-12-26)
+
+- ESP-15 N/A: o painel das bandeiras tarifárias desenha cenários e conta
+  simulada com CSS, SVG e canvas. As capturas em `screenshots/` são prova
+  de QA fora da página; imagem de conteúdo raster na página não existe
+  para montar `srcset`.
+- ESP-16 PASSA: título único que nomeia as bandeiras de 2026 e a conta
+  de janeiro de 2027. Página única com simulador embutido, sem troca de
+  vista que peça título novo.
+- ESP-17 PASSA: varredura executada no aplicativo e nos scripts. Os
+  blocos só com comentário são a queda para o próximo navegador candidato
+  quando o cache falta e o resumo que não pôde ser copiado, este com aviso
+  visível para a pessoa. Nenhuma captura vazia sem justificativa restou.
+- ESP-18 PASSA, criado nesta passada: painel estático não lê variável de
+  ambiente de produto; o `.env.example` registra a ausência e lista a
+  variável opcional de ferramenta e a `CI` fornecida pela plataforma.
+- ESP-19 PASSA, conferido no arquivo: `dependency-review` no `ci.yml`,
+  disparado em pull request, action fixada por SHA completo no
+  `actions.lock` e `fail-on-severity: high`.
+- ESP-20 PASSA: `docs/SLO.md` liga o chamado de pessoa à página fora do
+  ar perto da virada de bandeira e à divergência de cor anunciada,
+  separando a sonda isolada que se recupera sozinha.
+- ESP-21 N/A: a conta simulada é aritmética tarifária sobre série
+  versionada, sem treino nem serviço de modelo. Não há esquema de treino
+  para validar.
