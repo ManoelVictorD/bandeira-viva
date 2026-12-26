@@ -77,3 +77,9 @@ leitura de arquivo; URL nunca acessada.
 - ESP-21 N/A: a conta simulada é aritmética tarifária sobre série
   versionada, sem treino nem serviço de modelo. Não há esquema de treino
   para validar.
+- Correção pós-cético (2026-12-26, mesma passada): a verificação
+  independente achou o registro do service worker em
+  `sw-register.js` com captura vazia, contra a afirmação desta seção.
+  O arquivo agora nomeia no lugar o motivo de não agir, offline como
+  bônus e console do produto silencioso, e a varredura refeita não
+  deixou captura vazia sem justificativa neste repositório.
