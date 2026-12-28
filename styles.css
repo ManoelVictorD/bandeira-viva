@@ -21,13 +21,14 @@
   --raio: 16px;
   --fonte-display: Georgia, "Times New Roman", serif;
   --fonte: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --alvo-toque: 44px;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--creme); color: var(--tinta);
   font-family: var(--fonte); line-height: 1.55; font-size: 17px;
 }
-.skip-link { min-height: 44px; display: inline-flex; align-items: center; }
+.skip-link { min-height: var(--alvo-toque); display: inline-flex; align-items: center; }
 :focus-visible { outline: 3px solid var(--vermelho); outline-offset: 2px; }
 
 /* Hero editorial com semáforo */
