@@ -83,3 +83,7 @@ leitura de arquivo; URL nunca acessada.
   O arquivo agora nomeia no lugar o motivo de não agir, offline como
   bônus e console do produto silencioso, e a varredura refeita não
   deixou captura vazia sem justificativa neste repositório.
+
+## Correção semanal de 28/12/2026: skip-link único
+
+A varredura profunda semanal dos especialistas de 28/12/2026 achou dois links de pular sobrepostos no mesmo ponto nas dez larguras capturadas. Ficou um só, para o conteúdo principal, com foco visível ao tabular e altura mínima de 44 px. O destino secundário segue alcançável pela navegação e pela rolagem da página, sem segundo link escondido competindo pelo mesmo ponto. Identidade, layout e o restante da página foram preservados.
